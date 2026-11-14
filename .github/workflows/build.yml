@@ -1,0 +1,19 @@
+name: build-cfsolve
+on:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - run: git clone --depth 1 https://github.com/chris124567/cfsolve.git src
+      - uses: dtolnay/rust-toolchain@stable
+      - run: choco install cmake nasm strawberryperl -y --no-progress
+      - run: cargo build --release --bin challenge
+        working-directory: src
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cfsolve-windows
+          path: |
+            src/target/release/challenge.exe
+            src/profiles/**
